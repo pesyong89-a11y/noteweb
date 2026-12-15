@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteSpace | Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">N</div>
+            <h2>NoteSpace</h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav>
+            <a class="nav-link" href="dashboard.html">🏠 Dashboard</a>
+            <a class="nav-link active" href="notes.html">📝 All Notes</a>
+            <a class="nav-link" href="tasks.html">☑️ Tasks</a>
+            <a class="nav-link" href="calendar.html">📅 Calendar</a>
+        </nav>
+
+        <p class="menu-label">PERSONAL</p>
+        <nav>
+            <a class="nav-link" href="notes.html?filter=favorites">⭐ Favorites</a>
+            <a class="nav-link" href="notes.html?filter=trash">🗑️ Trash</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="themeToggle">🌙 Dark Mode</button>
+            <button class="nav-link" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="notesHeading">All Notes</h2>
+                <p class="muted">Capture and organize your ideas.</p>
+            </div>
+
+            <button class="primary-btn" id="createNoteBtn">+ New Note</button>
+        </header>
+
+        <div class="toolbar">
+            <input type="search" id="noteSearch" placeholder="Search your notes...">
+
+            <select id="folderFilter">
+                <option value="">All folders</option>
+            </select>
+
+            <select id="sortNotes">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="az">Title A-Z</option>
+            </select>
+        </div>
+
+        <section class="notes-grid" id="notesContainer"></section>
+
+        <div class="editor-overlay hidden" id="editorOverlay">
+            <div class="editor-modal">
+                <div class="editor-header">
+                    <h2 id="editorHeading">Create Note</h2>
+                    <button class="close-btn" id="closeEditor">✕</button>
+                </div>
+
+                <input type="hidden" id="editNoteId">
+
+                <input
+                    type="text"
+                    id="noteTitle"
+                    class="editor-title"
+                    placeholder="Untitled"
+                >
+
+                <div class="editor-toolbar">
+                    <button type="button" data-command="bold"><b>B</b></button>
+                    <button type="button" data-command="italic"><i>I</i></button>
+                    <button type="button" data-command="underline"><u>U</u></button>
+                    <button type="button" data-command="insertUnorderedList">• List</button>
+                    <button type="button" data-command="formatBlock" data-value="h2">H2</button>
+                </div>
+
+                <div
+                    id="noteContent"
+                    class="editor-content"
+                    contenteditable="true"
+                    data-placeholder="Start writing your thoughts..."
+                ></div>
+
+                <div class="editor-footer">
+                    <select id="noteFolder">
+                        <option value="">No folder</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="noteTags"
+                        placeholder="Tags separated by commas"
+                    >
+
+                    <button class="primary-btn" id="saveNoteBtn">Save Note</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteSpace | Tasks</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">N</div>
+            <h2>NoteSpace</h2>
+        </div>
+        <p class="menu-label">WORKSPACE</p>
+        <nav>
+            <a class="nav-link" href="dashboard.html">🏠 Dashboard</a>
+            <a class="nav-link" href="notes.html">📝 All Notes</a>
+            <a class="nav-link active" href="tasks.html">☑️ Tasks</a>
+            <a class="nav-link" href="calendar.html">📅 Calendar</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="themeToggle">🌙 Dark Mode</button>
+            <button class="nav-link" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>My Tasks</h2>
+                <p class="muted">Plan your work and stay productive.</p>
+            </div>
+        </header>
+
+        <section class="content-section">
+            <div class="task-form">
+                <input id="taskInput" placeholder="What do you need to do?">
+                <select id="taskPriority">
+                    <option value="low">Low priority</option>
+                    <option value="medium" selected>Medium priority</option>
+                    <option value="high">High priority</option>
+                </select>
+                <input id="taskDue" type="date">
+                <button class="primary-btn" id="addTaskBtn">+ Add Task</button>
+            </div>
+
+            <div class="task-filters">
+                <button class="filter-btn active" data-task-filter="all">All</button>
+                <button class="filter-btn" data-task-filter="active">Active</button>
+                <button class="filter-btn" data-task-filter="completed">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </section>
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteSpace | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">N</div>
+            <h2>NoteSpace</h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a class="nav-link active" href="dashboard.html">🏠 Dashboard</a>
+            <a class="nav-link" href="notes.html">📝 All Notes</a>
+            <a class="nav-link" href="tasks.html">☑️ Tasks</a>
+            <a class="nav-link" href="calendar.html">📅 Calendar</a>
+        </nav>
+
+        <p class="menu-label">PERSONAL</p>
+
+        <nav>
+            <a class="nav-link" href="notes.html?filter=favorites">⭐ Favorites</a>
+            <a class="nav-link" href="notes.html?filter=trash">🗑️ Trash</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="themeToggle">🌙 Dark Mode</button>
+            <button class="nav-link" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p class="muted">Welcome back to your workspace.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <input type="search" id="globalSearch" placeholder="Search notes...">
+                <div class="avatar" id="userAvatar">U</div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>Good day, <span id="userName">User</span> 👋</h1>
+                <p>Organize your thoughts and make today productive.</p>
+            </div>
+
+            <a href="notes.html" class="primary-btn button-link">+ Create Note</a>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>📝 Total Notes</span>
+                <h2 id="totalNotes">0</h2>
+                <p class="muted">Your saved notes</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📁 Folders</span>
+                <h2 id="totalFolders">0</h2>
+                <p class="muted">Organized collections</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⭐ Favorites</span>
+                <h2 id="totalFavorites">0</h2>
+                <p class="muted">Important notes</p>
+            </div>
+
+            <div class="stat-card">
+                <span>☑️ Tasks</span>
+                <h2 id="totalTasks">0</h2>
+                <p class="muted">Tasks remaining</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <h2>Recent Notes</h2>
+                <a href="notes.html">View all →</a>
+            </div>
+
+            <div class="notes-grid" id="recentNotes"></div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <a href="tasks.html">View all →</a>
+            </div>
+
+            <div class="task-list" id="dashboardTasks"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

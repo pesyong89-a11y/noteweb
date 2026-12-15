@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteSpace | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="brand-icon">N</div>
+            <h1>NoteSpace</h1>
+            <p>Your thoughts, organized beautifully.</p>
+        </div>
+
+        <div class="auth-card">
+            <h2 id="authTitle">Welcome back</h2>
+            <p id="authSubtitle">Login to continue to your workspace.</p>
+
+            <form id="authForm">
+                <div id="nameGroup" class="form-group hidden">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+
+                <p id="authError" class="error"></p>
+
+                <button type="submit" class="primary-btn" id="authButton">
+                    Login
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="switchText">Don't have an account?</span>
+                <a href="#" id="switchAuth">Register</a>
+            </p>
+        </div>
+
+        <p class="auth-footer">© 2026 NoteSpace. All rights reserved.</p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
